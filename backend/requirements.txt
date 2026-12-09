@@ -1,0 +1,6 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+slowapi>=0.1.9
+soundfile>=0.12
+numpy
+kokoro>=0.9

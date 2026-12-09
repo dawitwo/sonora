@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.local
+node_modules/
+.next/
+out/
+*.wav
+*.mp3
+.pytest_cache/
+.ruff_cache/
+.DS_Store
