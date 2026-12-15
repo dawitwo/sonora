@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { FALLBACK_VOICES, TTS_MODE, Voice, fetchVoices, synthesize } from "@/lib/api";
-import { synthesizeInBrowser } from "@/lib/browserTts";
+import { FALLBACK_VOICES, Voice, fetchVoices, synthesize } from "@/lib/api";
 
 const MAX_CHARS = 5000;
 type Take = { id: number; text: string; voice: string; url: string };
@@ -19,22 +18,16 @@ export default function Studio() {
   const nextId = useRef(1);
 
   useEffect(() => {
-    if (TTS_MODE === "server") fetchVoices().then(setVoices).catch(() => {});
+    fetchVoices().then(setVoices).catch(() => {});
   }, []);
 
   async function generate() {
     setBusy(true);
     setError("");
     setStatus("Generating audio…");
-    const slow =
-      TTS_MODE === "server"
-        ? setTimeout(() => setStatus("Waking up the server. The first request can take a minute."), 6000)
-        : undefined;
+    const slow = setTimeout(() => setStatus("Waking up the server. The first request can take a minute."), 6000);
     try {
-      const blob =
-        TTS_MODE === "browser"
-          ? await synthesizeInBrowser(text, voice, speed, setStatus)
-          : await synthesize(text, voice, speed);
+      const blob = await synthesize(text, voice, speed);
       const url = URL.createObjectURL(blob);
       setTakes((t) => [{ id: nextId.current++, text, voice, url }, ...t]);
       setStatus("");
@@ -42,7 +35,7 @@ export default function Studio() {
       setError(e instanceof Error ? e.message : "Generation failed. Try again.");
       setStatus("");
     } finally {
-      if (slow) clearTimeout(slow);
+      clearTimeout(slow);
       setBusy(false);
     }
   }

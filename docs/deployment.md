@@ -1,9 +1,5 @@
 # Free deployment
 
-**Fastest path (no card, no backend):** deploy only the frontend (section 3 below). The default `browser` mode runs the model in the visitor's browser, so you can skip section 2 entirely. The first visit downloads about 90 MB of model files, which the browser then caches.
-
-Sections 2 and the Modal file are only for the optional `server` mode. Note: Hugging Face restricted free CPU Docker Spaces in 2026, so use Modal (`modal_app.py`) or another host for the server instead.
-
 Replace `YOUR-USERNAME` everywhere.
 
 ## 1. Push to GitHub
