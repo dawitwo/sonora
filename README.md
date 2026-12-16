@@ -160,9 +160,9 @@ Only generate speech you have the right to publish. Do not use Sonora to imperso
 
 ## About the author
 
-Built by **YOUR NAME**, a developer who designed, built and deployed Sonora end to end: UI, API, model integration, hosting and CI.
+Built by **Dawit Workneh**, a developer who designed, built and deployed Sonora end to end: UI, API, model integration, hosting and CI.
 
-[LinkedIn](https://www.linkedin.com/in/YOUR-PROFILE) · [Email](mailto:YOUR-EMAIL) · [Portfolio](https://YOUR-SITE)
+[LinkedIn](linkedin.com/in/dawit-workneh-20b7a6269) · [Email](dawitwo77@gmail.com) · [Portfolio](https://sonora.dawitwo77.workers.dev/)
 
 ## Credits and license
 
