@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { FALLBACK_VOICES, TTS_MODE, Voice, fetchVoices, synthesize } from "@/lib/api";
-import { synthesizeInBrowser } from "@/lib/browserTts";
+import { FALLBACK_VOICES,  Voice, fetchVoices, synthesize } from "@/lib/api";
+
 import { downloadBlob, padStart } from "@/lib/audio";
 import { VO_EXTENSIONS, VO_MAX_MB, VO_MAX_SECONDS, exportVoiceover, validateVideo } from "@/lib/voiceover";
 import "./voiceover.css";
@@ -31,7 +31,8 @@ export default function VoiceOver() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
 
-  useEffect(() => { if (TTS_MODE === "server") fetchVoices().then(setVoices).catch(() => {}); }, []);
+  useEffect(() => { fetchVoices().then(setVoices).catch(() => {}); }, []);
+
   useEffect(() => () => { if (videoUrl) URL.revokeObjectURL(videoUrl); }, [videoUrl]);
   useEffect(() => () => { if (paddedUrl) URL.revokeObjectURL(paddedUrl); }, [paddedUrl]);
   useEffect(() => () => { if (resultUrl) URL.revokeObjectURL(resultUrl); }, [resultUrl]);
@@ -72,11 +73,10 @@ export default function VoiceOver() {
     setBusy("narration");
     setError("");
     setResultUrl(""); setResultBlob(null);
-    setStatus(TTS_MODE === "server" ? "Generating narration…" : "Generating narration in your browser…");
+    setStatus("Generating narration…");
     try {
-      const blob = TTS_MODE === "browser"
-        ? await synthesizeInBrowser(script, voice, speed, setStatus)
-        : await synthesize(script, voice, speed);
+      const blob = await synthesize(script, voice, speed);
+
       setNarration(blob);
       setStatus("");
     } catch (e) {

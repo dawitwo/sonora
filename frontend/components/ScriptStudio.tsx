@@ -2,8 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { FALLBACK_VOICES, TTS_MODE, Voice, fetchVoices, synthesize } from "@/lib/api";
-import { synthesizeInBrowser } from "@/lib/browserTts";
+import { FALLBACK_VOICES, Voice, fetchVoices, synthesize } from "@/lib/api";
 import { downloadBlob, mixBlobs } from "@/lib/audio";
 import { authEnabled, supabase } from "@/lib/supabase";
 import { useUser } from "@/lib/auth";
@@ -49,7 +48,7 @@ export default function ScriptStudio() {
       }
     } catch {}
     setLoaded(true);
-    if (TTS_MODE === "server") fetchVoices().then(setVoices).catch(() => {});
+    fetchVoices().then(setVoices).catch(() => {});
   }, []);
 
   // Autosave the draft in this browser.
@@ -98,9 +97,7 @@ export default function ScriptStudio() {
     if (!b.text.trim()) return true;
     setTake(b.id, { status: "busy" });
     try {
-      const blob = TTS_MODE === "browser"
-        ? await synthesizeInBrowser(b.text, b.voice, b.speed)
-        : await synthesize(b.text, b.voice, b.speed);
+      const blob = await synthesize(b.text, b.voice, b.speed);
       setTake(b.id, { status: "done", blob, url: URL.createObjectURL(blob) });
       return true;
     } catch (e) {
