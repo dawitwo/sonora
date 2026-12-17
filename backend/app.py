@@ -95,3 +95,11 @@ def tts(request: Request, req: TTSRequest):
     sf.write(buf, np.concatenate(chunks), SAMPLE_RATE, format="WAV")
     buf.seek(0)
     return StreamingResponse(buf, media_type="audio/wav")
+
+from stt import register as register_stt
+
+register_stt(app, limiter, require_key)
+
+from voiceover import register as register_voiceover
+
+register_voiceover(app, limiter, require_key)

@@ -1,0 +1,20 @@
+.topbar { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.logo {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 700; font-size: 1.4rem;
+  letter-spacing: -0.02em; color: var(--ink); text-decoration: none; margin-right: .5rem;
+}
+.nav { display: flex; gap: .5rem; flex-wrap: wrap; flex: 1; }
+.nav a {
+  color: var(--muted); text-decoration: none; font-weight: 500;
+  padding: .4rem .8rem; border: 1px solid var(--line); border-radius: 999px;
+}
+.nav a:hover { color: var(--ink); }
+.nav a[aria-current="page"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.account { display: flex; align-items: center; gap: .6rem; margin-left: auto; }
+.who { color: var(--muted); font-size: .9rem; max-width: 16ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account button, .signin {
+  font: inherit; font-weight: 600; color: var(--ink); background: transparent; cursor: pointer; text-decoration: none;
+  border: 1px solid var(--line); border-radius: 6px; padding: .4rem .8rem;
+}
+.account button:hover, .signin:hover { border-color: var(--accent); }
+.logo:focus-visible, .nav a:focus-visible, .account button:focus-visible, .signin:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }

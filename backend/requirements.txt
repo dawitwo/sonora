@@ -4,3 +4,5 @@ slowapi>=0.1.9
 soundfile>=0.12
 numpy
 kokoro>=0.9
+faster-whisper>=1.1
+python-multipart

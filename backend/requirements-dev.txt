@@ -5,3 +5,4 @@ numpy
 httpx
 pytest
 ruff
+python-multipart
