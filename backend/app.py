@@ -13,6 +13,8 @@ from pydantic import BaseModel, Field
 from slowapi import Limiter
 from slowapi.errors import RateLimitExceeded
 
+import usage
+
 SAMPLE_RATE = 24000
 MAX_CHARS = int(os.getenv("MAX_CHARS", "5000"))
 RATE_LIMIT = os.getenv("RATE_LIMIT", "20/minute")
@@ -81,12 +83,20 @@ def voices():
     return {"voices": VOICES}
 
 
+@app.get("/usage")
+@limiter.limit("60/minute")
+def get_usage(request: Request):
+    """Plan and today's usage for the caller (guest, free or premium)."""
+    return usage.report(request)
+
+
 @app.post("/tts", dependencies=[Depends(require_key)])
 @limiter.limit(RATE_LIMIT)
 def tts(request: Request, req: TTSRequest):
     if req.voice not in VOICE_LANG:
         raise HTTPException(status_code=422, detail=f"Unknown voice '{req.voice}'.")
     text = re.sub(r"\s+", " ", req.text).strip()
+    usage.consume(request, "tts_chars", len(text))
     pipeline = get_pipeline(VOICE_LANG[req.voice])
     chunks = [a.numpy() for _, _, a in pipeline(text, voice=req.voice, speed=req.speed)]
     if not chunks:
@@ -95,6 +105,7 @@ def tts(request: Request, req: TTSRequest):
     sf.write(buf, np.concatenate(chunks), SAMPLE_RATE, format="WAV")
     buf.seek(0)
     return StreamingResponse(buf, media_type="audio/wav")
+
 
 from stt import register as register_stt
 

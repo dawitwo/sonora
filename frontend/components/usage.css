@@ -1,0 +1,7 @@
+.usage { margin: 0 0 1.25rem; font-size: .92rem; color: var(--muted); }
+.usage a { color: var(--accent); font-weight: 600; }
+.usage-text { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: .35rem; }
+.meter { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width .3s ease; }
+.meter i.hot { background: var(--signal); }
+@media (prefers-reduced-motion: reduce) { .meter i { transition: none; } }

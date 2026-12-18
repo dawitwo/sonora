@@ -2,7 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+
 import { FALLBACK_VOICES, Voice, fetchVoices, synthesize } from "@/lib/api";
+
 import { downloadBlob, mixBlobs } from "@/lib/audio";
 import { authEnabled, supabase } from "@/lib/supabase";
 import { useUser } from "@/lib/auth";
@@ -49,6 +51,7 @@ export default function ScriptStudio() {
     } catch {}
     setLoaded(true);
     fetchVoices().then(setVoices).catch(() => {});
+
   }, []);
 
   // Autosave the draft in this browser.
@@ -93,11 +96,14 @@ export default function ScriptStudio() {
     setBlocks((bs) => (bs.length > 1 ? bs.filter((b) => b.id !== id) : [newBlock(bs[0].voice)]));
   }
 
+
   async function generate(b: Block): Promise<boolean> {
     if (!b.text.trim()) return true;
     setTake(b.id, { status: "busy" });
     try {
+      
       const blob = await synthesize(b.text, b.voice, b.speed);
+
       setTake(b.id, { status: "done", blob, url: URL.createObjectURL(blob) });
       return true;
     } catch (e) {

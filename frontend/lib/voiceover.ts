@@ -1,4 +1,5 @@
-import { API_URL } from "./api";
+import { API_URL, authHeaders } from "./api";
+import { emitUsageChanged } from "./usageEvents";
 
 export const VO_MAX_MB = 40;
 export const VO_MAX_SECONDS = 180;
@@ -20,7 +21,7 @@ export async function exportVoiceover(video: File, narration: Blob, originalVolu
   form.append("original_volume", String(originalVolume));
   let res: Response;
   try {
-    res = await fetch(`${API_URL}/voiceover`, { method: "POST", body: form });
+    res = await fetch(`${API_URL}/voiceover`, { method: "POST", body: form, headers: await authHeaders() });
   } catch {
     throw new Error("Could not reach the server. It may be waking up. Wait a minute and try again.");
   }
@@ -32,5 +33,6 @@ export async function exportVoiceover(video: File, narration: Blob, originalVolu
     } catch {}
     throw new Error(detail);
   }
+  emitUsageChanged();
   return res.blob();
 }

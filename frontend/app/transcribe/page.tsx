@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
+import UsageBar from "@/components/UsageBar";
 import Transcriber from "@/components/Transcriber";
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export default function TranscribePage() {
         <h1 className="brand">Sonora</h1>
         <p className="tag">Upload audio. Get a transcript and subtitles.</p>
       </header>
+      <UsageBar kind="stt_seconds" />
       <Transcriber />
       <footer className="foot">
         Transcription runs on open-source Whisper. Check accuracy before publishing, especially for names and numbers.

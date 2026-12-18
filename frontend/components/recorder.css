@@ -1,0 +1,14 @@
+.rec { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; margin-top: 1rem; }
+.rec button {
+  font: inherit; font-weight: 600; color: var(--ink); background: transparent; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 8px; padding: .55rem 1rem;
+}
+.rec button:hover:not(:disabled) { border-color: var(--accent); }
+.rec button:disabled { opacity: .5; cursor: not-allowed; }
+.rec button:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+.rec-stop { background: var(--accent) !important; color: var(--accent-ink) !important; border-color: var(--accent) !important; }
+.rec-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--danger); animation: recpulse 1.2s ease-in-out infinite; }
+@keyframes recpulse { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .rec-dot { animation: none; } }
+.rec-error { flex-basis: 100%; margin: 0; color: var(--danger); font-size: .92rem; }
+.rec-note { color: var(--muted); font-size: .92rem; margin: 1rem 0 0; }

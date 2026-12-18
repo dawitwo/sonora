@@ -5,6 +5,7 @@ import {
   LANGUAGES, STT_EXTENSIONS, STT_MAX_MB, STT_MAX_SECONDS,
   Transcript, downloadText, timestamp, toSrt, transcribe, validateFile,
 } from "@/lib/stt";
+import Recorder from "./Recorder";
 import "./transcriber.css";
 
 export default function Transcriber() {
@@ -91,6 +92,8 @@ export default function Transcriber() {
               : `MP3, WAV, M4A, OGG, FLAC, WEBM, MP4. Up to ${STT_MAX_MB} MB and ${STT_MAX_SECONDS / 60} minutes.`}
           </span>
         </label>
+
+        <Recorder onRecorded={pick} disabled={busy} />
 
         {previewUrl && <audio ref={audioRef} className="preview" controls src={previewUrl} />}
 

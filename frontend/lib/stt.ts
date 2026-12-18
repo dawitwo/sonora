@@ -1,4 +1,5 @@
-import { API_URL } from "./api";
+import { API_URL, authHeaders } from "./api";
+import { emitUsageChanged } from "./usageEvents";
 
 export type Segment = { start: number; end: number; text: string };
 export type Transcript = {
@@ -42,7 +43,7 @@ export async function transcribe(file: File, language: string): Promise<Transcri
   if (language !== "auto") form.append("language", language);
   let res: Response;
   try {
-    res = await fetch(`${API_URL}/transcribe`, { method: "POST", body: form });
+    res = await fetch(`${API_URL}/transcribe`, { method: "POST", body: form, headers: await authHeaders() });
   } catch {
     throw new Error("Could not reach the server. It may be waking up. Wait a minute and try again.");
   }
@@ -54,6 +55,7 @@ export async function transcribe(file: File, language: string): Promise<Transcri
     } catch {}
     throw new Error(detail);
   }
+  emitUsageChanged();
   return res.json();
 }
 

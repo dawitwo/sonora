@@ -4,6 +4,7 @@ Registered from app.py with: register(app, limiter, require_key)
 Files are processed in memory and are not kept after the response is sent.
 """
 import io
+import math
 import os
 import re
 from functools import lru_cache
@@ -11,6 +12,8 @@ from pathlib import Path
 from typing import Annotated
 
 from fastapi import Depends, File, Form, HTTPException, Request, UploadFile
+
+import usage
 
 STT_MODEL = os.getenv("STT_MODEL", "base")              # tiny | base | small | medium ...
 MAX_UPLOAD_MB = int(os.getenv("STT_MAX_UPLOAD_MB", "25"))
@@ -59,6 +62,7 @@ def register(app, limiter, require_key) -> None:
             segments, info = get_model().transcribe(buf, language=lang, vad_filter=True, beam_size=1)
             if info.duration > MAX_SECONDS:
                 raise HTTPException(422, f"Audio is {int(info.duration)} s long. The limit is {MAX_SECONDS} s.")
+            usage.consume(request, "stt_seconds", math.ceil(info.duration))
             out = [
                 {"start": round(s.start, 2), "end": round(s.end, 2), "text": s.text.strip()}
                 for s in segments

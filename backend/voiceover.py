@@ -3,6 +3,7 @@
 Registered from app.py with: register(app, limiter, require_key)
 Files live in a temporary folder for the duration of the request and are deleted afterwards.
 """
+import math
 import os
 import subprocess
 import tempfile
@@ -11,6 +12,8 @@ from typing import Annotated
 
 from fastapi import Depends, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import Response
+
+import usage
 
 MAX_VIDEO_MB = int(os.getenv("VO_MAX_VIDEO_MB", "40"))
 MAX_SECONDS = int(os.getenv("VO_MAX_SECONDS", "180"))
@@ -56,6 +59,7 @@ def register(app, limiter, require_key) -> None:
         narration: Annotated[UploadFile, File()],
         original_volume: Annotated[float, Form()] = 0.0,
     ):
+        usage.ensure_allowed(request, "vo_seconds")  # guests are turned away before any upload is read
         v_ext = Path(video.filename or "").suffix.lower()
         a_ext = Path(narration.filename or "").suffix.lower()
         if v_ext not in VIDEO_EXT:
@@ -77,6 +81,7 @@ def register(app, limiter, require_key) -> None:
                 raise HTTPException(422, "Could not read this video.") from None
             if duration > MAX_SECONDS:
                 raise HTTPException(422, f"Video is {int(duration)} s long. The limit is {MAX_SECONDS} s.")
+            usage.consume(request, "vo_seconds", math.ceil(duration))
             if not _probe(apath, "stream=codec_type", "a"):
                 raise HTTPException(422, "Could not read the narration audio.")
 
